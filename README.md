@@ -57,7 +57,7 @@ Note:
 
 Example:
 
-```
+```swift
 DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
 
     let screenWidth = sr66ScreenWidth()
