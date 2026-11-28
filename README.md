@@ -1,10 +1,13 @@
 # <img src="./docs/logo256.jpg" width="40" height="40" alt="skyRoute66 logo" style="vertical-align:middle"> SR66UIDeviceUtilities
 
+#### A lightweight collection of Swift utility functions for UIKit that simplifies device detection and device-specific interface adaptation in iOS applications.
+
 ![Swift](https://img.shields.io/static/v1?label=Swift&message=6.0%20or%20above&color=%23FF4400&style=plastic)
 ![iOS](https://img.shields.io/static/v1?label=iOS&message=13.0%20or%20above&color=yellow&style=plastic)
 ![License](https://img.shields.io/static/v1?label=license&message=MIT&color=green&style=plastic)
 ![Category](https://img.shields.io/static/v1?label=category&message=User%20Interface&color=blue&style=plastic)
-## skyRoute66 Utilities for UIDevice
+
+---
 
 ## VERSION HISTORY
 
@@ -36,7 +39,7 @@ In Xcode, select:
 
 Enter the Git repository URL:
 
-```
+```url
 https://github.com/harrisonkong/SR66UIDeviceUtilities
 ```
 
