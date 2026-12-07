@@ -25,11 +25,12 @@
 ///  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 ///  SOFTWARE.
 
-//  Version: 1.0.0
+//  Version: 1.1.0
 //
 //  Version History
 //  -----------------------------------------------------------------
 //  1.0.0     - 2026/11/20 initial release
+//  1.1.0     - 2026/12/07 Add window-based size and orientation utilities
 
 import UIKit
 
@@ -107,3 +108,20 @@ public func sr66ScreenWidth() -> CGFloat {
     return UIScreen.main.bounds.width
 }
 
+// HK 12/07/2026
+@MainActor
+public func sr66WindowSize(_ window: UIWindow) -> CGSize {
+    return window.bounds.size
+}
+
+// HK 12/07/2026
+@MainActor
+public func sr66IsWindowLandscape(_ window: UIWindow) -> Bool {
+    return window.bounds.width > window.bounds.height
+}
+
+// HK 12/07/2026
+@MainActor
+public func sr66IsWindowPortrait(_ window: UIWindow) -> Bool {
+    return window.bounds.height > window.bounds.width
+}
