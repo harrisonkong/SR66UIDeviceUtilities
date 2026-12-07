@@ -14,6 +14,7 @@
 | Version | Date | Description | Author |
 | :--- | :--- | :--- | :--- |
 | v1.0.0 | 2026-11-20 | Initial Swift Package Manager release | @harrisonkong |
+| v1.1.0 | 2026-12-07 | Added window-based size and orientation utilities | @harrisonkong |
 
 ## MINIMUM REQUIREMENTS
 
@@ -70,7 +71,7 @@ DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
 ```
 
 ```swift
-public func sr66IsLandscape() -> Bool`
+public func sr66IsLandscape() -> Bool
 ```
 
 Uses `UIDevice.current.orientation`:
@@ -122,6 +123,24 @@ public func sr66ScreenSize() -> CGSize
 ```
 
 - Return a CGSize made up of `UIScreen.main.bounds.width` and `UIScreen.main.bounds.height`
+
+```swift
+public func sr66WindowSize(_:)
+```
+
+- Returns the width and height of the specified window in points as a `CGSize`.
+
+```swift
+public func sr66IsWindowLandscape(_:)
+```
+
+- Returns `true` if the specified window is wider than it is tall; otherwise, returns `false`.
+
+```swift
+public func sr66IsWindowPortrait(_:)
+```
+
+- Returns `true` if the specified window is taller than it is wide; otherwise, returns `false`.
 
 ## KNOWN ISSUES
 
