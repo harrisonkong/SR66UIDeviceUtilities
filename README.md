@@ -14,7 +14,8 @@
 | Version | Date | Description | Author |
 | :--- | :--- | :--- | :--- |
 | v1.0.0 | 2026-11-20 | Initial Swift Package Manager release | @harrisonkong |
-| v1.1.0 | 2026-12-07 | Added window-based size and orientation utilities | @harrisonkong |
+| v1.1.0 | 2026-12-07 | Add window-based size and orientation utilities | @harrisonkong |
+| v2.0.0 | 2026-12-11 | Migrated to window-based functions | @harrisonkong |
 
 ## MINIMUM REQUIREMENTS
 
@@ -59,88 +60,69 @@ Note:
 1. It is advised that you call these methods after a slight delay when responding to the `UIDevice.orientationDidChangeNotification` notification so that the width and height have a chance to update.
 2. All methods are annotated with `@MainActor` and must be called from the **main actor**.
 
-Example:
+	Example:
+	
+	```swift
+	DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+	
+	    let screenWidth = sr66WindowWidth()
+	    let screenHeight = sr66WindowHeight()
+	    // other code
+	}
+	```
 
-```swift
-DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+3. **For All Functions**
 
-    let screenWidth = sr66ScreenWidth()
-    let screenHeight = sr66ScreenHeight()
-    // other code
-}
-```
+	If no window is specified, the first key window of a foreground-active window scene is used. If no such window exists, window selection returns `nil`. For multi-window applications, explicitly specify	the desired window.
 
-```swift
-public func sr66IsLandscape() -> Bool
-```
+	```swift
+	public func sr66IsWindowLandscape() -> Bool
+	```
+	
+	- Return if active window's width > height
+	- Return false if the active window cannot be determined
+	
+	```swift
+	public func sr66IsWindowPortrait() -> Bool
+	```
+	
+	- Return if active window's height > width
+ 	- Return false if the active window cannot be determined
 
-Uses `UIDevice.current.orientation`:
+	```swift
+	public func sr66WindowHeight(_ window: UIWindow? = nil) -> CGFloat
+	```
+	
+	- Return the active window's height
+	- Return 0.0 if the active window cannot be determined
 
-- For `.portrait`, `.portraitUpsideDown`: return false
+	```swift
+	public func sr66WindowWidth() -> CGFloat
+	```
+	
+	- Return the active window's width
+	- Return 0.0 if the active window cannot be determined
 
-- For `.landscapeLeft`, `.landscapeRight`: return true
-
-- Any other status: test `UIScreen.main.bounds.height` against `UIScreen.main.bounds.width`
-
-```swift
-public func sr66IsPortrait() -> Bool
-```
-
-- Uses `UIDevice.current.orientation`:
-
-- For `.portrait`, `.portraitUpsideDown`: return true
-
-- For `.landscapeLeft`, `.landscapeRight`: return false
-
-- Any other status: test `UIScreen.main.bounds.height` against `UIScreen.main.bounds.width`
-
-```swift
-public func sr66ScreenHeight() -> CGFloat
-```
-
-- Return `UIScreen.main.bounds.height`
-
-```swift
-public func sr66ScreenWidth() -> CGFloat
-```
-
-- Return `UIScreen.main.bounds.width`
-
-```swift
-public func sr66ScreenLongerEdge() -> CGFloat
-```
-
-- Returns the longer of `UIScreen.main.bounds.width` and `UIScreen.main.bounds.height`
-
-```swift
-public func sr66ScreenShorterEdge() -> CGFloat
-```
-
-- Returns the shorter of `UIScreen.main.bounds.width` and `UIScreen.main.bounds.height`
-
-```swift
-public func sr66ScreenSize() -> CGSize
-```
-
-- Return a CGSize made up of `UIScreen.main.bounds.width` and `UIScreen.main.bounds.height`
-
-```swift
-public func sr66WindowSize(_:)
-```
-
-- Returns the width and height of the specified window in points as a `CGSize`.
-
-```swift
-public func sr66IsWindowLandscape(_:)
-```
-
-- Returns `true` if the specified window is wider than it is tall; otherwise, returns `false`.
-
-```swift
-public func sr66IsWindowPortrait(_:)
-```
-
-- Returns `true` if the specified window is taller than it is wide; otherwise, returns `false`.
+	```swift
+	public func sr66ScreenLongerEdge() -> CGFloat
+	```
+	
+	- Returns the longer of the active window's width and height
+	- Return 0.0 if the active window cannot be determined
+	
+	```swift
+	public func sr66ScreenShorterEdge() -> CGFloat
+	```
+	
+	- Returns the shorter of the active window's width and height
+	- Return 0.0 if the active window cannot be determined
+	
+	```swift
+	public func sr66ScreenSize() -> CGSize
+	```
+	
+	- Return a CGSize of the active window
+	- Return `.zero` if the active window cannot be determined
 
 ## KNOWN ISSUES
 

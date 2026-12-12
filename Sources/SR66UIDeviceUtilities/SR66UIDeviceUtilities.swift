@@ -25,12 +25,13 @@
 ///  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 ///  SOFTWARE.
 
-//  Version: 1.1.0
+//  Version: 1.2.0
 //
 //  Version History
 //  -----------------------------------------------------------------
 //  1.0.0     - 2026/11/20 initial release
 //  1.1.0     - 2026/12/07 Add window-based size and orientation utilities
+//  2.0.0     - 2026/12/11 Migrated to window-based functions
 
 import UIKit
 
@@ -48,80 +49,53 @@ import UIKit
 //   }
 
 @MainActor
-public func sr66IsLandscape() -> Bool {
-    
-    switch UIDevice.current.orientation {
-        
-    case .portrait, .portraitUpsideDown :
-        return false
-    case .landscapeLeft, .landscapeRight :
-        return true
-    default :
-        let w = UIScreen.main.bounds.width
-        let h = UIScreen.main.bounds.height
-        return h < w
-    }
+private func sr66ActiveWindow() -> UIWindow? {
+    return UIApplication.shared.connectedScenes
+        .compactMap { $0 as? UIWindowScene }
+        .filter { $0.activationState == .foregroundActive }
+        .flatMap { $0.windows }
+        .first { $0.isKeyWindow }
 }
 
 @MainActor
-public func sr66IsPortrait() -> Bool {
-    
-    switch UIDevice.current.orientation {
-        
-    case .portrait, .portraitUpsideDown :
-        return true
-    case .landscapeRight, .landscapeLeft:
-        return false
-    default :
-        let w = UIScreen.main.bounds.width
-        let h = UIScreen.main.bounds.height
-        return h > w
-    }
+public func sr66IsWindowLandscape(_ window: UIWindow? = nil) -> Bool {
+    guard let window = window ?? sr66ActiveWindow() else { return false }
+    return window.bounds.width > window.bounds.height
 }
 
 @MainActor
-public func sr66ScreenHeight() -> CGFloat {
-    return UIScreen.main.bounds.height
+public func sr66IsWindowPortrait(_ window: UIWindow? = nil) -> Bool {
+    guard let window = window ?? sr66ActiveWindow() else { return false }
+    return window.bounds.height > window.bounds.width
 }
 
 @MainActor
-public func sr66ScreenLongerEdge() -> CGFloat {
-    let w = UIScreen.main.bounds.width
-    let h = UIScreen.main.bounds.height
+public func sr66WindowHeight(_ window: UIWindow? = nil) -> CGFloat {
+    return (window ?? sr66ActiveWindow())?.bounds.height ?? 0.0
+}
+
+@MainActor
+public func sr66WindowLongerEdge(_ window: UIWindow? = nil) -> CGFloat {
+    guard let window = window ?? sr66ActiveWindow() else { return 0.0 }
+    let w = window.bounds.width
+    let h = window.bounds.height
     return max(w, h)
 }
 
 @MainActor
-public func sr66ScreenShorterEdge() -> CGFloat {
-    let w = UIScreen.main.bounds.width
-    let h = UIScreen.main.bounds.height
+public func sr66WindowSize(_ window: UIWindow? = nil) -> CGSize {
+    return (window ?? sr66ActiveWindow())?.bounds.size ?? .zero
+}
+
+@MainActor
+public func sr66WindowShorterEdge(_ window: UIWindow? = nil) -> CGFloat {
+    guard let window = window ?? sr66ActiveWindow() else { return 0.0 }
+    let w = window.bounds.width
+    let h = window.bounds.height
     return min(w, h)
 }
 
 @MainActor
-public func sr66ScreenSize() -> CGSize {
-    return CGSize(width: sr66ScreenWidth(), height: sr66ScreenHeight())
-}
-
-@MainActor
-public func sr66ScreenWidth() -> CGFloat {
-    return UIScreen.main.bounds.width
-}
-
-// HK 12/07/2026
-@MainActor
-public func sr66WindowSize(_ window: UIWindow) -> CGSize {
-    return window.bounds.size
-}
-
-// HK 12/07/2026
-@MainActor
-public func sr66IsWindowLandscape(_ window: UIWindow) -> Bool {
-    return window.bounds.width > window.bounds.height
-}
-
-// HK 12/07/2026
-@MainActor
-public func sr66IsWindowPortrait(_ window: UIWindow) -> Bool {
-    return window.bounds.height > window.bounds.width
+public func sr66WindowWidth(_ window: UIWindow? = nil) -> CGFloat {
+    return (window ?? sr66ActiveWindow())?.bounds.width ?? 0.0
 }
